@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOSIN EMPIRE | Hair Store</title>
+<meta name="description" content="Shop hair bundles, closures, frontals, and wigs at TOSIN EMPIRE.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/">TOSIN EMPIRE</a><span style="display:flex;gap:10px;align-items:center"><a class="cartbtn" href="/track" style="text-decoration:none">Track order</a><button class="cartbtn" id="openCart" aria-label="Open cart">Cart (<span id="cc">0</span>)</button></span></div></header>
+<main>
+<div class="wrap">
+<div class="hero"><h1>TOSIN EMPIRE</h1><p>Hair bundles, closures, frontals, and wigs. Choose your length, place your order, and we confirm payment and delivery with you on WhatsApp.</p><a class="btn" href="#shop">Shop now</a></div>
+<section class="block" id="shop"><div class="head"><h2>Shop</h2></div>
+<div class="tools" id="tools" hidden>
+<select id="fT" aria-label="Texture"></select><select id="fK" aria-label="Type"></select>
+<select id="fS" aria-label="Sort"><option value="">Sort: newest</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option></select></div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="soon" hidden>Our collection is being updated. Please check back soon.</p>
+<p class="empty" id="none" hidden>No products match these filters. Clear a filter to see more.</p>
+</section></div>
+</main>
+<footer><div class="wrap"><div id="contact"></div><div id="policy" class="note"></div><div>© <span id="yr"></span> TOSIN EMPIRE. All rights reserved.</div></div></footer>
+<dialog id="pd"><button class="x" id="pdx" aria-label="Close">×</button><div class="pd" id="pdb"></div></dialog>
+<dialog id="od"><button class="x" id="odx" aria-label="Close">×</button><form class="info" id="of" style="padding:28px"><h2>Your order details</h2>
+<label for="on">Full name</label><input id="on" required autocomplete="name">
+<label for="op">WhatsApp number</label><input id="op" type="tel" required autocomplete="tel"><p class="hint">Include your country code, for example 234 for Nigeria.</p>
+<label for="oe">Email (optional)</label><input id="oe" type="email" autocomplete="email">
+<label>How do you want to receive your order?</label><div class="rad"><label><input type="radio" name="dm" value="delivery" checked> Drop-off delivery</label><label><input type="radio" name="dm" value="pickup"> Pickup</label></div>
+<div id="oaddr"><label for="oa">Delivery address</label><textarea id="oa" rows="3" autocomplete="street-address"></textarea></div>
+<p class="note" id="opick" hidden></p>
+<label for="onote">Note (optional)</label><textarea id="onote" rows="2"></textarea>
+<h3 style="margin:22px 0 8px;font-size:1.1rem">Summary</h3><div id="osum"></div>
+<p class="note">No payment is taken on this website. After you place your order, you will be sent to our WhatsApp to arrange payment.</p>
+<p class="err" id="oerr" role="alert"></p><button class="btn" id="place" type="submit" style="width:100%">Place order</button></form></dialog>
+<dialog id="ok"><button class="x" id="okx" aria-label="Close">×</button><div class="info" style="padding:28px"><h2>Order placed</h2><p id="okmsg"></p><p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="okwa" href="#">Open WhatsApp</a><a class="btn ghost" id="oktr" href="/track">Track order</a></p></div></dialog>
+<aside id="drawer" aria-label="Cart"><div class="dh"><h3>Your cart</h3><button class="cartbtn" id="closeCart">Close</button></div><div class="dl" id="dl"></div>
+<div class="df" id="df" hidden><div class="row"><span>Subtotal</span><span id="sub"></span></div><p class="note" id="shipnote"></p><button class="btn" id="co" style="width:100%;margin-top:10px">Checkout</button></div></aside>
+<script src="/app.js"></script>
+</body>
+</html>

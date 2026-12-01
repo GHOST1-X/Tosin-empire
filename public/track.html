@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your order | TOSIN EMPIRE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="logo" href="/">TOSIN EMPIRE</a><a class="cartbtn" href="/#shop" style="text-decoration:none">Shop</a></div></header>
+<div class="wrap" style="max-width:720px;padding-top:40px;padding-bottom:40px">
+<h2>Track your order</h2>
+<form id="f" class="panel" style="margin-top:20px"><label for="no">Order number</label><input id="no" required><label for="ph">WhatsApp number used on the order</label><input id="ph" type="tel" required>
+<p class="err" id="err" role="alert"></p><button class="btn" type="submit">Track order</button></form>
+<div id="res" class="panel" hidden></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fm=(n,c)=>{try{return new Intl.NumberFormat(undefined,{style:"currency",currency:c||"USD"}).format(n)}catch{return(c||"")+" "+Number(n).toFixed(2)}};
+const fd=d=>d?new Date(d+"T00:00").toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"";
+const ft=t=>t?new Date("1970-01-01T"+t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+const q=new URLSearchParams(location.search);
+if(q.get("no"))$("no").value=q.get("no");
+try{const l=JSON.parse(localStorage.getItem("te-last")||"{}");if(l.no&&(!q.get("no")||q.get("no")===l.no)){$("no").value=l.no;$("ph").value=l.phone||""}}catch{}
+function show(o){
+ const pk=o.method==="pickup",a=o.appr||{};
+ const flow=["pending","approved","packed",pk?"ready":"shipped","delivered"];
+ const label={pending:"Order placed, awaiting approval",approved:"Approved",packed:"Packed",shipped:"Out for delivery",ready:"Ready for pickup",delivered:pk?"Picked up":"Delivered"};
+ let st=o.status==="shipped"&&pk?"ready":o.status;
+ const idx=flow.indexOf(st);
+ const msg=o.status==="cancelled"?"This order was cancelled.":o.status==="pending"?"Your order has been placed. We will approve it and confirm details with you on WhatsApp.":"Your order has been approved.";
+ $("res").hidden=false;
+ $("res").innerHTML=`<h3>Order ${esc(o.no)}</h3><p>${msg}</p>`+(o.status==="cancelled"?"":`<div class="steps">${flow.map((s,i)=>`<div class="${i<=idx?"on":""}">${label[s]}</div>`).join("")}</div>`)+
+ `<dl class="kv"><dt>Delivery type</dt><dd>${pk?"Pickup":"Drop-off delivery"}</dd>`+
+ (pk?`<dt>Pickup location</dt><dd>${esc(o.pickupAddr||"To be confirmed on WhatsApp")}</dd>`:`<dt>Delivery address</dt><dd>${esc(o.addr)}</dd>`)+
+ (a.dur?`<dt>Estimated duration</dt><dd>${esc(a.dur)}</dd>`:"")+(a.date?`<dt>${pk?"Pickup":"Delivery"} date</dt><dd>${esc(fd(a.date))}</dd>`:"")+(a.time?`<dt>Time</dt><dd>${esc(ft(a.time))}</dd>`:"")+(a.note?`<dt>Note from store</dt><dd>${esc(a.note)}</dd>`:"")+
+ `<dt>Name</dt><dd>${esc(o.name)}</dd><dt>Phone</dt><dd>${esc(o.phone)}</dd>`+(o.email?`<dt>Email</dt><dd>${esc(o.email)}</dd>`:"")+(o.note?`<dt>Your note</dt><dd>${esc(o.note)}</dd>`:"")+
+ `<dt>Items</dt><dd>${o.items.map(i=>esc(i.n)+" ("+esc(i.o)+") × "+i.q).join("<br>")}</dd><dt>Total</dt><dd><b>${fm(o.total,o.cur)}</b></dd></dl>`}
+$("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="";$("res").hidden=true;
+ try{const r=await fetch("/api/track?no="+encodeURIComponent($("no").value)+"&phone="+encodeURIComponent($("ph").value));const d=await r.json();if(!r.ok)throw new Error(d.error);show(d)}catch(er){$("err").textContent=er.message||"Something went wrong. Please try again."}};
+if($("no").value&&$("ph").value)$("f").requestSubmit();
+</script>
+</body>
+</html>

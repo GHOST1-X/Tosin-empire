@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /tosin-admin/
+Disallow: /api/
